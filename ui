@@ -1,0 +1,54 @@
+-- Load WindUI
+local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Footagesus/WindUI/main/main.lua"))()
+
+-- Buat Window
+local Window = WindUI:CreateWindow({
+    Title = "Raja Hub",
+    Icon = "rbxassetid://7733960981",
+    Author = "By Raja",
+    Folder = "RajaHub",
+    Size = UDim2.fromOffset(500, 350),
+    Transparent = true,
+    Theme = "Dark"
+})
+
+-- Tab
+local MainTab = Window:CreateTab("Main", "rbxassetid://7733920764")
+
+-- Section
+local Section = MainTab:CreateSection("Player")
+
+-- Toggle Speed
+MainTab:CreateToggle({
+    Name = "Speed Hack",
+    Default = false,
+    Callback = function(state)
+        if state then
+            game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 50
+        else
+            game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+        end
+    end
+})
+
+-- Slider JumpPower
+MainTab:CreateSlider({
+    Name = "Jump Power",
+    Min = 50,
+    Max = 150,
+    Default = 50,
+    Callback = function(value)
+        game.Players.LocalPlayer.Character.Humanoid.JumpPower = value
+    end
+})
+
+-- Button Infinite Jump
+MainTab:CreateButton({
+    Name = "Infinite Jump",
+    Callback = function()
+        local UIS = game:GetService("UserInputService")
+        UIS.JumpRequest:Connect(function()
+            game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState("Jumping")
+        end)
+    end
+})
